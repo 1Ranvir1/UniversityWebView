@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Summer Academy School Punjab – Your Gateway to Success</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    :root {
+      --navy:#0d1b3e; --blue:#1a3a7c; --sky:#2e6be6; --gold:#e8b84b;
+      --cream:#fdf8f0; --white:#ffffff; --grey:#f2f4f8;
+      --text:#2c2c3a; --muted:#6b7280;
+      --sh:0 4px 24px rgba(13,27,62,.13); --r:12px; --rl:20px;
+    }
+    body { font-family:'DM Sans',sans-serif; background:var(--cream); color:var(--text); line-height:1.7; overflow-x:hidden; }
+    .container { max-width:1180px; margin:0 auto; padding:0 24px; }
+
+    /* HEADER */
+    header { background:var(--navy); position:sticky; top:0; z-index:900; box-shadow:0 2px 16px rgba(0,0,0,.35); }
+    header .container { display:flex; align-items:center; justify-content:space-between; padding-top:13px; padding-bottom:13px; }
+    .logo { display:flex; align-items:center; gap:10px; text-decoration:none; color:#fff; cursor:pointer; }
+    .logo-icon { width:40px; height:40px; background:var(--gold); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1.25rem; flex-shrink:0; }
+    .logo-name { font-family:'Playfair Display',serif; font-size:1.2rem; line-height:1.15; }
+    .logo-sub  { font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); display:block; }
+    nav ul { list-style:none; display:flex; gap:.2rem; }
+    nav a  { color:rgba(255,255,255,.85); text-decoration:none; font-size:.9rem; font-weight:500; padding:8px 15px; border-radius:6px; transition:.25s; cursor:pointer; display:block; }
+    nav a:hover { background:rgba(255,255,255,.12); color:var(--gold); }
+    .menu-btn { display:none; background:none; border:2px solid rgba(255,255,255,.3); color:#fff; font-size:1.3rem; width:40px; height:40px; border-radius:8px; cursor:pointer; transition:.2s; align-items:center; justify-content:center; }
+    .menu-btn:hover { border-color:var(--gold); color:var(--gold); }
+
+    /* HERO */
+    #home { position:relative; min-height:93vh; background:linear-gradient(135deg,var(--navy) 0%,#162d5e 55%,#1a3a7c 100%); display:flex; align-items:center; justify-content:center; overflow:hidden; padding:80px 24px; }
+    #home::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 15% 80%,rgba(46,107,230,.22) 0%,transparent 40%),radial-gradient(circle at 85% 20%,rgba(232,184,75,.14) 0%,transparent 35%); }
+    .hero-grid { position:absolute; inset:0; opacity:.05; background-image:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px); background-size:60px 60px; }
+    .ring { position:absolute; border-radius:50%; border:2px solid rgba(232,184,75,.18); pointer-events:none; }
+    .ring.r1 { width:420px; height:420px; top:-110px; right:-120px; }
+    .ring.r2 { width:240px; height:240px; bottom:-60px; left:-60px; border-color:rgba(46,107,230,.22); }
+    .ring.r3 { width:150px; height:150px; top:32%; right:19%; border-color:rgba(255,255,255,.09); }
+    .hero-content { position:relative; z-index:2; text-align:center; max-width:780px; }
+    .badge { display:inline-flex; align-items:center; gap:7px; background:rgba(232,184,75,.14); border:1px solid rgba(232,184,75,.38); color:var(--gold); padding:5px 17px; border-radius:50px; font-size:.78rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; margin-bottom:22px; }
+    .hero-content h1 { font-family:'Playfair Display',serif; font-size:clamp(2.3rem,6vw,4rem); font-weight:900; color:#fff; line-height:1.12; margin-bottom:18px; }
+    .hero-content h1 span { color:var(--gold); }
+    .hero-desc { font-size:1.05rem; color:rgba(255,255,255,.72); max-width:540px; margin:0 auto 34px; }
+    .hero-btns { display:flex; gap:13px; justify-content:center; flex-wrap:wrap; }
+    .btn-gold  { background:var(--gold); color:var(--navy); padding:13px 30px; border:none; border-radius:8px; font-family:'DM Sans',sans-serif; font-size:.95rem; font-weight:700; cursor:pointer; transition:.28s; box-shadow:0 4px 18px rgba(232,184,75,.32); }
+    .btn-gold:hover  { background:#f0ca6a; transform:translateY(-3px); box-shadow:0 8px 26px rgba(232,184,75,.38); }
+    .btn-ghost { background:transparent; color:#fff; padding:13px 30px; border:2px solid rgba(255,255,255,.32); border-radius:8px; font-family:'DM Sans',sans-serif; font-size:.95rem; font-weight:600; cursor:pointer; transition:.28s; }
+    .btn-ghost:hover { border-color:var(--gold); color:var(--gold); background:rgba(232,184,75,.08); }
+    .btn-blue  { background:linear-gradient(135deg,var(--sky),var(--blue)); color:#fff; padding:12px 26px; border:none; border-radius:8px; font-family:'DM Sans',sans-serif; font-size:.95rem; font-weight:700; cursor:pointer; transition:.28s; }
+    .btn-blue:hover  { opacity:.9; transform:translateY(-2px); box-shadow:0 6px 20px rgba(46,107,230,.32); }
+    .welcome-pop { display:none; margin-top:26px; background:rgba(255,255,255,.1); border:1px solid rgba(232,184,75,.38); color:var(--gold); padding:13px 22px; border-radius:10px; font-size:1.02rem; font-weight:600; animation:fadeUp .4s ease; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+    .hero-stats { display:flex; gap:38px; justify-content:center; margin-top:50px; flex-wrap:wrap; }
+    .stat-num { font-family:'Playfair Display',serif; font-size:1.9rem; font-weight:700; color:var(--gold); line-height:1; }
+    .stat-lbl { font-size:.78rem; color:rgba(255,255,255,.52); text-transform:uppercase; letter-spacing:.08em; margin-top:3px; }
+
+    /* SECTION BASE */
+    .section { padding:88px 24px; }
+    .s-label { display:inline-block; color:var(--sky); font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; margin-bottom:9px; }
+    .s-title { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,4vw,2.7rem); font-weight:700; color:var(--navy); line-height:1.2; margin-bottom:14px; }
+    .s-desc  { color:var(--muted); font-size:1rem; max-width:540px; }
+
+    /* ABOUT */
+    #about { background:var(--white); }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+    .about-card { background:linear-gradient(135deg,var(--navy),var(--blue)); border-radius:var(--rl); padding:44px 38px; color:#fff; position:relative; overflow:hidden; }
+    .about-card::before { content:'🎓'; position:absolute; top:-20px; right:-20px; font-size:7rem; opacity:.06; }
+    .about-card h3 { font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--gold); margin-bottom:14px; }
+    .about-card p  { color:rgba(255,255,255,.78); line-height:1.8; margin-bottom:12px; font-size:.97rem; }
+    .feats { display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-top:26px; }
+    .feat  { background:var(--grey); border-radius:var(--r); padding:18px 16px; }
+    .feat-ico  { font-size:1.4rem; margin-bottom:7px; }
+    .feat-name { font-weight:600; font-size:.9rem; color:var(--navy); margin-bottom:3px; }
+    .feat-desc { font-size:.82rem; color:var(--muted); }
+
+    /* COURSES */
+    #courses { background:var(--grey); }
+    .courses-hdr { text-align:center; margin-bottom:50px; }
+    .courses-hdr .s-desc { margin:0 auto; }
+    .courses-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(255px,1fr)); gap:22px; }
+    .c-card { background:var(--white); border-radius:var(--rl); padding:30px 26px; box-shadow:var(--sh); transition:.32s; position:relative; overflow:hidden; }
+    .c-card::after { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,var(--sky),var(--blue)); border-radius:var(--rl) var(--rl) 0 0; }
+    .c-card:hover { transform:translateY(-7px); box-shadow:0 16px 38px rgba(13,27,62,.14); }
+    .c-icon { width:50px; height:50px; background:linear-gradient(135deg,var(--sky),var(--blue)); border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:1.35rem; margin-bottom:16px; }
+    .c-card h3 { font-family:'Playfair Display',serif; font-size:1.15rem; color:var(--navy); margin-bottom:9px; }
+    .c-card p  { color:var(--muted); font-size:.88rem; line-height:1.7; margin-bottom:18px; }
+    .learn-btn { display:inline-flex; align-items:center; gap:5px; background:none; border:none; color:var(--sky); font-weight:600; font-size:.88rem; cursor:pointer; font-family:'DM Sans',sans-serif; padding:0; transition:gap .2s; }
+    .learn-btn:hover { gap:10px; }
+
+    /* GALLERY */
+    #gallery { background:var(--white); }
+    .gallery-hdr { text-align:center; margin-bottom:44px; }
+    .gallery-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; }
+    .g-tile { border-radius:var(--r); overflow:hidden; cursor:pointer; aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:8px; transition:.3s; }
+    .g-tile:hover { transform:scale(1.04); box-shadow:0 8px 24px rgba(13,27,62,.2); }
+    .g-tile span.g-icon { font-size:2.4rem; }
+    .g-tile span.g-lbl  { font-size:.75rem; font-weight:700; color:#fff; letter-spacing:.06em; text-transform:uppercase; opacity:.9; }
+
+    /* CONTACT */
+    #contact { background:var(--grey); }
+    .contact-grid { display:grid; grid-template-columns:1fr 1.25fr; gap:52px; align-items:start; }
+    .ci-item { display:flex; gap:13px; align-items:flex-start; margin-bottom:18px; }
+    .ci-ico  { width:40px; height:40px; flex-shrink:0; background:var(--white); border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:1rem; box-shadow:var(--sh); }
+    .ci-text strong { display:block; font-weight:600; color:var(--navy); font-size:.88rem; }
+    .ci-text span   { color:var(--muted); font-size:.85rem; }
+    .form-box { background:var(--white); border-radius:var(--rl); padding:34px 30px; box-shadow:var(--sh); }
+    .success-banner { display:none; background:#ecfdf5; border:1px solid #6ee7b7; color:#065f46; padding:13px 16px; border-radius:8px; margin-bottom:18px; font-size:.92rem; font-weight:500; }
+    .success-banner.show { display:block; animation:fadeUp .3s ease; }
+    .fg { margin-bottom:18px; }
+    .fg label { display:block; margin-bottom:6px; font-weight:600; font-size:.88rem; color:var(--navy); }
+    .fg input,.fg textarea { width:100%; padding:10px 13px; border:2px solid #dde1ea; border-radius:8px; font-family:'DM Sans',sans-serif; font-size:.93rem; color:var(--text); background:var(--white); transition:.2s; }
+    .fg input:focus,.fg textarea:focus { outline:none; border-color:var(--sky); box-shadow:0 0 0 3px rgba(46,107,230,.1); }
+    .fg textarea { resize:vertical; min-height:115px; }
+    .fg.err input,.fg.err textarea { border-color:#e53e3e; background:#fff5f5; }
+    .err-txt { color:#e53e3e; font-size:.8rem; margin-top:4px; display:none; }
+    .err-txt.show { display:block; }
+    .submit-btn { width:100%; background:linear-gradient(135deg,var(--sky),var(--blue)); color:#fff; padding:13px; border:none; border-radius:8px; font-family:'DM Sans',sans-serif; font-size:.97rem; font-weight:700; cursor:pointer; transition:.28s; }
+    .submit-btn:hover { opacity:.9; transform:translateY(-2px); box-shadow:0 6px 20px rgba(46,107,230,.32); }
+
+    /* FOOTER */
+    footer { background:var(--navy); color:rgba(255,255,255,.6); text-align:center; padding:34px 24px; }
+    footer strong { color:var(--gold); }
+    footer p { margin:5px 0; font-size:.88rem; }
+
+    /* MODAL */
+    #modal-overlay { display:none; position:fixed; inset:0; background:rgba(13,27,62,.82); z-index:1000; align-items:center; justify-content:center; padding:20px; }
+    #modal-overlay.open { display:flex; animation:lbIn .25s ease; }
+    @keyframes lbIn { from{opacity:0} to{opacity:1} }
+    .modal-box { background:var(--white); border-radius:var(--rl); padding:42px 38px; max-width:620px; width:100%; position:relative; animation:fadeUp .32s ease; max-height:90vh; overflow-y:auto; }
+    .modal-box h2 { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--navy); margin-bottom:8px; }
+    .m-tag { color:var(--sky); font-size:.8rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; margin-bottom:16px; display:block; }
+    .modal-box p  { color:var(--muted); line-height:1.8; margin-bottom:12px; font-size:.97rem; }
+    .modal-box ul { padding-left:20px; color:var(--muted); margin-bottom:16px; }
+    .modal-box ul li { margin-bottom:7px; line-height:1.7; }
+    .m-close { position:absolute; top:16px; right:18px; background:var(--grey); border:none; width:34px; height:34px; border-radius:50%; font-size:1.1rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:.2s; }
+    .m-close:hover { background:#dde1ea; }
+    .tag-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+    .tag { background:var(--grey); color:var(--navy); font-size:.78rem; font-weight:600; padding:4px 12px; border-radius:50px; }
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      .about-grid { grid-template-columns:1fr; gap:36px; }
+      .contact-grid { grid-template-columns:1fr; gap:34px; }
+    }
+    @media(max-width:768px){
+      nav ul { display:none; flex-direction:column; position:absolute; top:67px; left:0; right:0; background:var(--navy); padding:10px 0; box-shadow:0 8px 20px rgba(0,0,0,.28); }
+      nav ul.open { display:flex; }
+      nav a { padding:11px 22px; border-radius:0; }
+      .menu-btn { display:flex; }
+      .feats { grid-template-columns:1fr; }
+      .hero-stats { gap:26px; }
+      .stat-num { font-size:1.6rem; }
+      .section { padding:60px 20px; }
+      .modal-box { padding:28px 22px; }
+    }
+    @media(max-width:480px){
+      .logo-name { font-size:1rem; }
+      .hero-btns { flex-direction:column; align-items:center; }
+      .btn-gold,.btn-ghost { width:100%; max-width:300px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <a class="logo" onclick="goTo('home')">
+      <div class="logo-icon">🎓</div>
+      <div class="logo-name">
+        Summer Academy School
+        <span class="logo-sub">Punjab · Excellence in Education</span>
+      </div>
+    </a>
+    <nav>
+      <ul id="nav-menu">
+        <li><a onclick="goTo('home')">Home</a></li>
+        <li><a onclick="goTo('about')">About</a></li>
+        <li><a onclick="goTo('courses')">Courses</a></li>
+        <li><a onclick="goTo('gallery')">Gallery</a></li>
+        <li><a onclick="goTo('contact')">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" id="menu-btn">☰</button>
+  </div>
+</header>
+
+<!-- HOME / HERO -->
+<section id="home">
+  <div class="hero-grid"></div>
+  <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+  <div class="hero-content">
+    <div class="badge">⭐ Admissions Open 2025–26</div>
+    <h1>Shaping <span>Bright Futures</span><br>Since Day One</h1>
+    <p class="hero-desc">Summer Academy School Punjab nurtures young minds through quality education, innovative teaching, and a vibrant community.</p>
+    <div class="hero-btns">
+      <button class="btn-gold" id="welcome-btn">✨ Get a Special Message!</button>
+      <button class="btn-ghost" onclick="goTo('courses')">Explore Courses</button>
+    </div>
+    <div class="welcome-pop" id="welcome-pop">
+      🎉 Welcome to our school! We're thrilled to have you here. Let's learn, grow &amp; excel together!
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">1,200+</div><div class="stat-lbl">Students</div></div>
+      <div><div class="stat-num">60+</div><div class="stat-lbl">Expert Teachers</div></div>
+      <div><div class="stat-num">15+</div><div class="stat-lbl">Courses</div></div>
+      <div><div class="stat-num">25 yrs</div><div class="stat-lbl">of Excellence</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>About Our School</h3>
+        <p>Summer Academy School is a leading educational institution in Punjab dedicated to quality education and fostering the development of well-rounded students.</p>
+        <p>Our experienced faculty are passionate about mentoring students to achieve their full potential in a supportive, inclusive environment.</p>
+        <p>With state-of-the-art facilities and modern teaching methods, we prepare students for the future while instilling values of integrity, discipline, and social responsibility.</p>
+      </div>
+      <div>
+        <span class="s-label">Why choose us</span>
+        <h2 class="s-title">A School Built for Every Learner</h2>
+        <p class="s-desc">We believe every child deserves the best start — academically, socially, and creatively.</p>
+        <div class="feats" style="margin-top:24px;">
+          <div class="feat"><div class="feat-ico">🏛️</div><div class="feat-name">Modern Facilities</div><div class="feat-desc">Fully equipped labs, libraries &amp; sports grounds.</div></div>
+          <div class="feat"><div class="feat-ico">👩‍🏫</div><div class="feat-name">Expert Faculty</div><div class="feat-desc">Passionate, qualified teachers at every level.</div></div>
+          <div class="feat"><div class="feat-ico">🌍</div><div class="feat-name">Holistic Growth</div><div class="feat-desc">Academics, arts, sports — all under one roof.</div></div>
+          <div class="feat"><div class="feat-ico">🤝</div><div class="feat-name">Strong Community</div><div class="feat-desc">Parents, teachers &amp; students working together.</div></div>
+        </div>
+        <button class="btn-blue" style="margin-top:28px;" onclick="openModal('about')">Read Our Full Story →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses" class="section">
+  <div class="container">
+    <div class="courses-hdr">
+      <span class="s-label">What we offer</span>
+      <h2 class="s-title">Our Courses</h2>
+      <p class="s-desc">Explore programmes designed to ignite curiosity and build lifelong skills.</p>
+    </div>
+    <div class="courses-grid">
+      <div class="c-card">
+        <div class="c-icon">🔬</div>
+        <h3>Science &amp; Technology</h3>
+        <p>Explore physics, chemistry, and biology through hands-on experiments in our modern labs.</p>
+        <button class="learn-btn" onclick="openModal('science')">Learn More →</button>
+      </div>
+      <div class="c-card">
+        <div class="c-icon">🔢</div>
+        <h3>Mathematics &amp; Logic</h3>
+        <p>Develop problem-solving skills covering arithmetic, algebra, geometry and advanced topics.</p>
+        <button class="learn-btn" onclick="openModal('math')">Learn More →</button>
+      </div>
+      <div class="c-card">
+        <div class="c-icon">📖</div>
+        <h3>Languages &amp; Literature</h3>
+        <p>Master English and regional languages with expert instructors through reading and debate.</p>
+        <button class="learn-btn" onclick="openModal('lang')">Learn More →</button>
+      </div>
+      <div class="c-card">
+        <div class="c-icon">🎨</div>
+        <h3>Arts &amp; Creativity</h3>
+        <p>Express yourself through drawing, painting, music and dance. Build creative thinking.</p>
+        <button class="learn-btn" onclick="openModal('arts')">Learn More →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="section">
+  <div class="container">
+    <div class="gallery-hdr">
+      <span class="s-label">Life at our school</span>
+      <h2 class="s-title">School Gallery</h2>
+      <p class="s-desc" style="margin:0 auto;">Click any tile to explore that part of school life.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-tile" onclick="openGallery('lab')" style="background:linear-gradient(135deg,#1a3a7c,#2e6be6)"><span class="g-icon">🔬</span><span class="g-lbl">Science Lab</span></div>
+      <div class="g-tile" onclick="openGallery('sports')" style="background:linear-gradient(135deg,#14532d,#16a34a)"><span class="g-icon">⚽</span><span class="g-lbl">Sports Field</span></div>
+      <div class="g-tile" onclick="openGallery('library')" style="background:linear-gradient(135deg,#78350f,#d97706)"><span class="g-icon">📚</span><span class="g-lbl">Library</span></div>
+      <div class="g-tile" onclick="openGallery('artroom')" style="background:linear-gradient(135deg,#6b21a8,#a855f7)"><span class="g-icon">🎨</span><span class="g-lbl">Arts Room</span></div>
+      <div class="g-tile" onclick="openGallery('events')" style="background:linear-gradient(135deg,#9f1239,#e11d48)"><span class="g-icon">🎉</span><span class="g-lbl">School Events</span></div>
+      <div class="g-tile" onclick="openGallery('computer')" style="background:linear-gradient(135deg,#0d1b3e,#1e40af)"><span class="g-icon">💻</span><span class="g-lbl">Computer Lab</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <span class="s-label">Reach out</span>
+        <h2 class="s-title">Get in Touch</h2>
+        <p class="s-desc" style="margin-bottom:28px;">Have questions about admissions or courses? We'd love to hear from you.</p>
+        <div class="ci-item"><div class="ci-ico">📍</div><div class="ci-text"><strong>Address</strong><span>123 Education Street, Punjab, India</span></div></div>
+        <div class="ci-item"><div class="ci-ico">📞</div><div class="ci-text"><strong>Phone</strong><span>+91 (555) 123-4567</span></div></div>
+        <div class="ci-item"><div class="ci-ico">📧</div><div class="ci-text"><strong>Email</strong><span>info@summeracademy.edu.in</span></div></div>
+        <div class="ci-item"><div class="ci-ico">🕐</div><div class="ci-text"><strong>Office Hours</strong><span>Mon–Fri, 8:00 AM – 4:00 PM</span></div></div>
+        <button class="btn-blue" style="margin-top:12px;" onclick="openModal('admission')">Apply for Admission →</button>
+      </div>
+      <div class="form-box">
+        <div class="success-banner" id="success-banner">✅ Thank you! Your message was sent. We'll get back to you shortly.</div>
+        <div class="fg">
+          <label for="c-name">Full Name <span style="color:#e53e3e">*</span></label>
+          <input type="text" id="c-name" placeholder="e.g. Arjun Singh" />
+          <span class="err-txt" id="name-err">Please enter your full name.</span>
+        </div>
+        <div class="fg">
+          <label for="c-email">Email Address <span style="color:#e53e3e">*</span></label>
+          <input type="email" id="c-email" placeholder="e.g. arjun@email.com" />
+          <span class="err-txt" id="email-err">Please enter a valid email address.</span>
+        </div>
+        <div class="fg">
+          <label for="c-msg">Message <span style="color:#e53e3e">*</span></label>
+          <textarea id="c-msg" placeholder="Write your message here…"></textarea>
+          <span class="err-txt" id="msg-err">Please write a message.</span>
+        </div>
+        <button type="button" class="submit-btn" onclick="submitForm()">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Summer Academy School Punjab</strong> — Your Gateway to Success</p>
+  <p>📍 123 Education Street, Punjab &nbsp;|&nbsp; 📞 +91 (555) 123-4567 &nbsp;|&nbsp; 📧 info@summeracademy.edu.in</p>
+  <p style="margin-top:10px;font-size:.78rem;">© 2026 Summer Academy School. All rights reserved.</p>
+</footer>
+
+<!-- MODAL OVERLAY -->
+<div id="modal-overlay" onclick="closeModalOutside(event)">
+  <div class="modal-box">
+    <button class="m-close" onclick="closeModal()">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+/* ── Scroll to section ───────────────────── */
+function goTo(id) {
+  var el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.getElementById('nav-menu').classList.remove('open');
+  document.getElementById('menu-btn').textContent = '☰';
+}
+
+/* ── Mobile menu ─────────────────────────── */
+document.getElementById('menu-btn').addEventListener('click', function() {
+  var nav = document.getElementById('nav-menu');
+  nav.classList.toggle('open');
+  this.textContent = nav.classList.contains('open') ? '✕' : '☰';
+});
+
+/* ── Welcome button ──────────────────────── */
+var welcomeOn = false;
+document.getElementById('welcome-btn').addEventListener('click', function() {
+  welcomeOn = !welcomeOn;
+  var pop = document.getElementById('welcome-pop');
+  pop.style.display = welcomeOn ? 'block' : 'none';
+  this.textContent = welcomeOn ? '✕ Hide Message' : '✨ Get a Special Message!';
+});
+
+/* ── Contact form validation ─────────────── */
+function submitForm() {
+  var name  = document.getElementById('c-name');
+  var email = document.getElementById('c-email');
+  var msg   = document.getElementById('c-msg');
+  var banner = document.getElementById('success-banner');
+  var valid = true;
+
+  // clear errors
+  ['c-name','c-email','c-msg'].forEach(function(id) {
+    document.getElementById(id).parentElement.classList.remove('err');
+  });
+  document.querySelectorAll('.err-txt').forEach(function(e) { e.classList.remove('show'); });
+  banner.classList.remove('show');
+
+  if (!name.value.trim()) {
+    name.parentElement.classList.add('err');
+    document.getElementById('name-err').classList.add('show');
+    valid = false;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+    email.parentElement.classList.add('err');
+    document.getElementById('email-err').classList.add('show');
+    valid = false;
+  }
+  if (!msg.value.trim()) {
+    msg.parentElement.classList.add('err');
+    document.getElementById('msg-err').classList.add('show');
+    valid = false;
+  }
+
+  if (valid) {
+    banner.classList.add('show');
+    name.value = ''; email.value = ''; msg.value = '';
+    setTimeout(function() { banner.classList.remove('show'); }, 6000);
+  }
+}
+
+/* ── Modal content ───────────────────────── */
+var MODALS = {
+  about: {
+    title: 'Our Full Story',
+    tag: 'Established 2000',
+    body: '<p>Summer Academy School was founded in 2000 with a mission to provide every child in Punjab with world-class education that nurtures academics, character, creativity, and community spirit.</p><p>Over 25 years we have grown to 1,200+ students, 60+ expert teachers, and alumni in universities across India and abroad. Our campus spans 8 acres with science labs, a 15,000-volume library, sports grounds, computer rooms, and a 600-seat auditorium.</p><p><strong>Our Values:</strong></p><ul><li>Integrity — we do what is right, always</li><li>Excellence — we strive to be our very best</li><li>Inclusion — every student belongs here</li><li>Innovation — we embrace new ideas and methods</li><li>Community — we grow together as a family</li></ul><p>We are affiliated with the Punjab Board of Secondary Education and have consistently produced state-topper students in Grades 10 and 12.</p>'
+  },
+  science: {
+    title: 'Science & Technology',
+    tag: 'Grades 6–12',
+    body: '<div class="tag-row"><span class="tag">Physics</span><span class="tag">Chemistry</span><span class="tag">Biology</span><span class="tag">Computer Science</span></div><p>Our Science & Technology programme sparks curiosity and builds analytical thinking. Students move beyond textbooks into hands-on lab exploration.</p><p><strong>What students learn:</strong></p><ul><li>Core Physics, Chemistry, and Biology aligned to Punjab Board curriculum</li><li>At least 2 lab practicals per week per subject</li><li>Computer Science: programming basics, algorithms, digital literacy</li><li>Annual Science Fair with original student projects</li><li>Guest lectures from scientists, engineers, and doctors</li></ul><p><strong>Achievements:</strong> State Science Olympiad winners three years running; top-10 nationally in the Junior Science Talent Search.</p>'
+  },
+  math: {
+    title: 'Mathematics & Logic',
+    tag: 'Grades 1–12',
+    body: '<div class="tag-row"><span class="tag">Arithmetic</span><span class="tag">Algebra</span><span class="tag">Geometry</span><span class="tag">Calculus</span><span class="tag">Statistics</span></div><p>Mathematics at Summer Academy goes beyond rote learning. We build genuine understanding through real-world applications and logical thinking challenges.</p><p><strong>Programme highlights:</strong></p><ul><li>Structured progression from basic arithmetic to calculus and statistics</li><li>Weekly problem-solving sessions with puzzles and open-ended challenges</li><li>Mental maths competitions each term</li><li>Bridge classes for students who need extra support</li><li>Advanced elective for students aiming at engineering colleges</li></ul><p><strong>Results:</strong> Over 95% of Grade 12 students scored above 80% in Mathematics in the last board exam.</p>'
+  },
+  lang: {
+    title: 'Languages & Literature',
+    tag: 'Grades 1–12',
+    body: '<div class="tag-row"><span class="tag">English</span><span class="tag">Hindi</span><span class="tag">Punjabi</span><span class="tag">Creative Writing</span><span class="tag">Debate</span></div><p>Our Languages & Literature department builds confident, articulate communicators from the very first year.</p><p><strong>What we offer:</strong></p><ul><li>English as primary medium, taught by English honours graduates</li><li>Hindi and Punjabi classes per Punjab Board requirements</li><li>Reading Programme — every student reads 12+ books per year</li><li>Inter-school Debate team (district finalists 2023 & 2024)</li><li>Annual Literary Fest: poetry, story writing, elocution, and drama</li><li>Student-run school newsletter</li></ul>'
+  },
+  arts: {
+    title: 'Arts & Creativity',
+    tag: 'Grades 1–12',
+    body: '<div class="tag-row"><span class="tag">Drawing</span><span class="tag">Painting</span><span class="tag">Music</span><span class="tag">Dance</span><span class="tag">Drama</span></div><p>Creativity is a core skill at Summer Academy — not an extra. Arts & Creativity is a full part of every student\'s timetable.</p><p><strong>Programme includes:</strong></p><ul><li>Visual Arts: drawing, painting (watercolour & acrylic), poster design, sculpture</li><li>Music: vocal, harmonium, tabla, and guitar; school choir in competitions</li><li>Dance: Bhangra, Giddha, and Classical Bharatanatyam</li><li>Drama Club: two full stage productions per year in our 600-seat auditorium</li><li>Craft workshops: pottery, textile art, origami</li></ul><p><strong>Recognition:</strong> Punjab State Youth Festival winners in music and dance. Students have exhibited work at the Chandigarh Art Fair.</p>'
+  },
+  admission: {
+    title: 'Apply for Admission',
+    tag: '2025–26 Academic Year',
+    body: '<p>We welcome applications for all grades, Nursery through Grade 12. Admissions for 2025–26 are now open.</p><p><strong>How to apply:</strong></p><ul><li>Fill in the contact form on this page — mention the grade and your child\'s name</li><li>Our admissions team will contact you within 2 working days</li><li>Submit documents: birth certificate, last report card, passport photo, Aadhaar card</li><li>Attend a brief interaction session for Grade 6 and above</li><li>Receive your admission confirmation letter</li></ul><p><strong>Scholarships:</strong> Merit-based fee concessions for students in the top 10% of their grade. Financial hardship concessions also available — mention this confidentially in your message.</p><p><strong>Key dates:</strong></p><ul><li>Application deadline: 30 June 2025</li><li>Interaction sessions: July 2025</li><li>Confirmations sent: 31 July 2025</li><li>New year begins: 1 August 2025</li></ul>'
+  }
+};
+
+var GALLERY = {
+  lab:      { icon:'🔬', title:'Science Laboratories',    sub:'School Facilities', body:'<p>Our three fully equipped labs — Physics, Chemistry, and Biology — give students the space to experiment and learn by doing. Each lab has modern apparatus, safety equipment, and trained lab assistants. Students do at least two practicals per week per science subject.</p><ul><li>3 dedicated labs</li><li>40+ experiment setups</li><li>Robotics workshop added 2023</li><li>Safety-first environment</li></ul>' },
+  sports:   { icon:'⚽', title:'Sports Field & Facilities', sub:'School Facilities', body:'<p>Sports are compulsory for every student. Our 4-acre sports ground hosts cricket, football, athletics, and volleyball. We field teams in all major inter-school tournaments and have produced state-level athletes in sprint, long jump, and cricket.</p><ul><li>4-acre grounds</li><li>Cricket, football & athletics</li><li>State-level tournament participants</li><li>Qualified PE staff</li></ul>' },
+  library:  { icon:'📚', title:'School Library',           sub:'School Facilities', body:'<p>Our library holds 15,000+ volumes in English, Hindi, and Punjabi. Every student is a member from Day 1. The Reading Programme ensures each student reads at least 12 books per academic year.</p><ul><li>15,000+ volumes</li><li>English, Hindi & Punjabi</li><li>12 books per student per year</li><li>Digital catalogue system</li></ul>' },
+  artroom:  { icon:'🎨', title:'Arts & Craft Room',        sub:'School Facilities', body:'<p>A dedicated, light-filled Arts room for drawing, painting, pottery, textile art, and design. Works by our students are displayed throughout the school and several have been exhibited at external fairs in Chandigarh and Amritsar.</p><ul><li>Dedicated arts room</li><li>Watercolour, acrylic & sculpture</li><li>External exhibition experience</li><li>Annual school art show</li></ul>' },
+  events:   { icon:'🎉', title:'School Events & Festivals', sub:'School Life',       body:'<p>School life at Summer Academy is vibrant. Throughout the year we hold Annual Day, Science Fair, Literary Fest, Sports Day, Cultural Fest, Independence Day celebrations, and community service drives. Our 600-seat auditorium hosts two major drama productions each year.</p><ul><li>Annual Day & Sports Day</li><li>Literary Fest & Science Fair</li><li>600-seat auditorium</li><li>Community service drives</li></ul>' },
+  computer: { icon:'💻', title:'Computer Laboratory',      sub:'School Facilities', body:'<p>Our computer lab has 40 workstations with high-speed internet. Students from Grade 3 receive structured computer science education covering digital literacy, MS Office, Python, Scratch, and cybersafety.</p><ul><li>40 workstations</li><li>High-speed internet</li><li>Python & Scratch programming</li><li>Cybersafety curriculum</li></ul>' }
+};
+
+function openModal(key) {
+  var d = MODALS[key];
+  if (!d) return;
+  document.getElementById('modal-body').innerHTML =
+    '<h2>' + d.title + '</h2><span class="m-tag">' + d.tag + '</span>' + d.body;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function openGallery(key) {
+  var d = GALLERY[key];
+  if (!d) return;
+  document.getElementById('modal-body').innerHTML =
+    '<div style="font-size:3.5rem;margin-bottom:14px;">' + d.icon + '</div>' +
+    '<h2>' + d.title + '</h2><span class="m-tag">' + d.sub + '</span>' + d.body;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModal();
+});
+</script>
+</body>
+</html>
